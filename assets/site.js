@@ -64,6 +64,15 @@
     if (tool) new IntersectionObserver(function (e) { toolVisible = e[0].isIntersecting; update(); }).observe(tool);
   }
 
+  // Single-button CTAs point to the App Store; Android visitors get Google Play instead.
+  if (/android/i.test(navigator.userAgent)) {
+    document.querySelectorAll('a[data-play]').forEach(function (a) {
+      a.href = a.getAttribute('data-play');
+      var apple = a.querySelector('svg.apple');
+      if (apple) apple.remove();
+    });
+  }
+
   var lang = document.querySelector('.lang');
   if (lang) lang.addEventListener('change', function () { location.href = lang.value; });
 })();

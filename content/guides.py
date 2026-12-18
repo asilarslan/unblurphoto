@@ -4,8 +4,8 @@ useful (how-to first, product second); thin near-duplicates hurt rankings."""
 GUIDES = [
     {
         "slug": "fix-motion-blur-photos",
-        "title": "How to Fix Motion Blur in Photos (Free Tool + iPhone App)",
-        "desc": "Fix shaky, motion-blurred photos: try the free in-browser motion blur fixer, learn why it happens, and get full-resolution AI results on iPhone.",
+        "title": "How to Fix Motion Blur in Photos (Free Tool + AI App)",
+        "desc": "Fix shaky, motion-blurred photos: try the free in-browser motion blur fixer, learn why it happens, and get full-resolution AI results on iPhone or Android.",
         "h1": "How to fix motion blur in photos",
         "intro": "Motion blur turns sharp edges into streaks. It happens when the camera or the subject moves while the shutter is open. The good news: because the streak follows one direction, motion blur is one of the easier kinds of blur to reverse.",
         "tool_mode": "motion",
@@ -26,7 +26,7 @@ GUIDES = [
   <tr><td>Best fix</td><td>Motion blur mode or the app</td><td>The app: AI handles blur that only affects part of the frame</td></tr>
 </table></div>
 
-<h2>When to use the iPhone app instead</h2>
+<h2>When to use the app instead</h2>
 <p>Unblur Image's AI model doesn't need you to guess the angle, and it rebuilds texture such as hair, fabric and water that deconvolution can only sharpen. It also keeps your photo's full resolution. Use it for photos that matter: a once-only moment, a print, a profile picture.</p>
 <p>Set <em>Safety Tolerance</em> low for a natural look and raise it for heavily smeared shots. With very heavy blur, the AI fills in plausible detail, so check faces before you print.</p>
 
@@ -48,7 +48,7 @@ GUIDES = [
     {
         "slug": "restore-old-blurry-photos",
         "title": "Restore Old Blurry Photos: Unblur Vintage Pictures with AI",
-        "desc": "Bring old, soft and scanned family photos back to life. Scanning tips, a free online unblur preview, and AI restoration on iPhone.",
+        "desc": "Bring old, soft and scanned family photos back to life. Scanning tips, a free online unblur preview, and AI restoration on iPhone and Android.",
         "h1": "Restore old, blurry photos",
         "intro": "Old prints are rarely blurry for just one reason. Soft lenses, film grain, faded dyes and low-resolution scans all add up. A good restore starts with a good scan, then sharpens gently.",
         "tool_mode": "focus",
@@ -65,14 +65,14 @@ GUIDES = [
 <p>Try the free tool above in <strong>Out of focus</strong> mode with a low strength (20–40). Old photos look fake when they are oversharpened. Stop as soon as eyes and hairlines read clearly.</p>
 
 <h2>Step 3: Use AI for faces and lost detail</h2>
-<p>Classic sharpening can only enhance edges that are still in the image. When a face is just a soft blob, the Unblur Image iPhone app uses an AI model to reconstruct plausible eyes, skin texture and hair, and keeps the full resolution of your scan. Start with a conservative <em>Safety Tolerance</em>; on family photos you want a result that still looks like grandma, not a stranger.</p>
+<p>Classic sharpening can only enhance edges that are still in the image. When a face is just a soft blob, the Unblur Image app for iPhone and Android uses an AI model to reconstruct plausible eyes, skin texture and hair, and keeps the full resolution of your scan. Start with a conservative <em>Safety Tolerance</em>; on family photos you want a result that still looks like grandma, not a stranger.</p>
 
 <h2>Keep the original</h2>
 <p>Always keep the untouched scan. Save the restored copy as PNG for printing or JPG for sharing, and label it as restored if you're building a family archive.</p>
 
 <h2>What to expect</h2>
 <div class="table-scroll"><table>
-  <tr><th>Problem</th><th>Free tool</th><th>iPhone app (AI)</th></tr>
+  <tr><th>Problem</th><th>Free tool</th><th>App (AI)</th></tr>
   <tr><td>Slightly soft print</td><td>Good</td><td>Very good</td></tr>
   <tr><td>Low-resolution scan</td><td>Limited</td><td>Good</td></tr>
   <tr><td>Face is a blur</td><td>Not enough</td><td>Rebuilds plausible detail</td></tr>
@@ -88,7 +88,7 @@ GUIDES = [
     {
         "slug": "unblur-text-in-image",
         "title": "Unblur Text in an Image: Make Blurry Documents Readable",
-        "desc": "Make blurry text readable: receipts, screenshots, whiteboards and documents. Free in-browser text sharpening plus AI on iPhone, and what is not possible.",
+        "desc": "Make blurry text readable: receipts, screenshots, whiteboards and documents. Free in-browser text sharpening, AI on iPhone and Android, and the limits.",
         "h1": "Unblur text in an image",
         "intro": "Blurry text is the most common ‘I just need to read this one thing’ problem: a receipt, a photographed page, a slide shot from the back of the room. Sharpening plus contrast often makes it legible.",
         "tool_mode": "text",
@@ -149,7 +149,7 @@ GUIDES = [
 """,
         "faq": [
             ("Why are my iPhone photos blurry all of a sudden?", "Usually a dirty or scratched lens, a case blocking the lens, or photos that are still iCloud thumbnails. If every photo is blurry even after cleaning, the camera module may need service."),
-            ("Does Unblur Image work on iPad?", "Yes, it runs on iPhone and iPad with iOS 17.6 or later."),
+            ("Does Unblur Image work on iPad?", "Yes, it runs on iPhone and iPad with iOS 17.6 or later. It's also on Google Play for Android phones."),
         ],
         "related": ["fix-motion-blur-photos", "unblur-text-in-image"],
     },
@@ -165,12 +165,12 @@ GUIDES = [
 <div class="table-scroll"><table>
   <tr><th></th><th>Unblur Image</th><th>Remini</th></tr>
   <tr><td>Focus</td><td>Removing blur from any photo: people, documents, landscapes</td><td>Broad AI enhancement with a strong focus on faces and portraits, plus extra creative features</td></tr>
-  <tr><td>Platforms</td><td>iPhone & iPad (iOS 17.6+), plus a free browser tool on this site</td><td>iOS, Android and web</td></tr>
+  <tr><td>Platforms</td><td>iPhone & iPad (iOS 17.6+), Android, plus a free browser tool on this site</td><td>iOS, Android and web</td></tr>
   <tr><td>Strength control</td><td>Conservative ↔ aggressive slider</td><td>Varies by feature</td></tr>
   <tr><td>Export formats</td><td>JPG, PNG, WebP</td><td>See the app</td></tr>
   <tr><td>Try before paying</td><td>Free online preview here, no account</td><td>See the app</td></tr>
 </table></div>
-<p class="small">Remini is a trademark of its owner. Features and prices change, so check each App Store page for current details. This page isn't affiliated with Remini.</p>
+<p class="small">Remini is a trademark of its owner. Features and prices change, so check each app store page for current details. This page isn't affiliated with Remini.</p>
 
 <h2>Choose Unblur Image if…</h2>
 <ul>
@@ -183,7 +183,6 @@ GUIDES = [
 <h2>Choose Remini if…</h2>
 <ul>
   <li>You mainly enhance faces and want portrait-specific features.</li>
-  <li>You need an Android app.</li>
 </ul>
 
 <h2>Try both on the same photo</h2>
@@ -191,7 +190,7 @@ GUIDES = [
 """,
         "faq": [
             ("Is Unblur Image free?", "It's free to download, with a Premium subscription for unlimited restorations. The online tool on this site is free with no account."),
-            ("Is there an Android version?", "Not yet. Android users can use the free online tool in the browser."),
+            ("Is there an Android version?", "Yes. Unblur Image is on Google Play for Android phones, and on the App Store for iPhone and iPad."),
         ],
         "related": ["fix-blurry-photos-on-iphone", "restore-old-blurry-photos"],
     },
@@ -200,7 +199,7 @@ GUIDES = [
 TOOL_PAGE = {
     "slug": "free-unblur-tool",
     "title": "Free Online Unblur Tool – Sharpen Blurry Photos, No Upload",
-    "desc": "Unblur photos online for free: focus, motion and text modes. Runs in your browser with no upload and no sign-up. Before/after preview, then full-resolution AI results in the iPhone app.",
+    "desc": "Unblur photos online for free: focus, motion and text modes. No upload, no sign-up. Preview here, then get full-resolution AI in the app for iPhone and Android.",
     "h1": "Free online unblur tool",
     "intro": "Sharpen a blurry photo in your browser. Pick the blur type, adjust the strength and drag the slider to compare. Your photo never leaves your device.",
     "body": """
@@ -212,16 +211,16 @@ TOOL_PAGE = {
 </ul>
 <h2>How it works</h2>
 <p>The tool uses Richardson–Lucy deconvolution, a classic technique from astronomy imaging. It estimates how the blur spread each point of light, then reverses it step by step on the brightness channel, leaving colours untouched to avoid artifacts. It's fast and private, but it can only sharpen detail that is still present.</p>
-<p>The Unblur Image iPhone app goes further: an AI model reconstructs lost detail in faces, hair and textures, and the result keeps your photo's original resolution.</p>
+<p>The Unblur Image app for iPhone and Android goes further: an AI model reconstructs lost detail in faces, hair and textures, and the result keeps your photo's original resolution.</p>
 <h2>Limits of the free preview</h2>
 <ul>
-  <li>A low-resolution, watermarked preview that can't be saved. The full-quality result comes from the iPhone app.</li>
+  <li>A low-resolution, watermarked preview that can't be saved. The full-quality result comes from the app for iPhone and Android.</li>
   <li>Works best on mild to moderate, uniform blur.</li>
   <li>Some browsers can't open HEIC; on iPhone, Safari can.</li>
 </ul>
 """,
     "faq": [
         ("Is my photo uploaded to a server?", "No. All processing happens in your browser using a Web Worker. You can even disconnect from the internet after the page loads."),
-        ("Can I download the result?", "The online tool is a preview only: low resolution, watermarked and not downloadable. To save a full-resolution, watermark-free photo, use the free Unblur Image app for iPhone."),
+        ("Can I download the result?", "The online tool is a preview only: low resolution, watermarked and not downloadable. To save a full-resolution, watermark-free photo, use the free Unblur Image app for iPhone or Android."),
     ],
 }

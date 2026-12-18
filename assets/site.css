@@ -160,3 +160,5 @@ footer .h { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
 .sticky-cta a { width: 100%; }
 @media (max-width: 760px) { .sticky-cta.show { display: block; } body { padding-bottom: 80px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+.badges { display: inline-flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.inline-cta .badge img { height: 46px !important; }

@@ -12,6 +12,7 @@ import html
 import json
 import os
 import sys
+import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -21,12 +22,13 @@ from content.guides import GUIDES, TOOL_PAGE  # noqa: E402
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://unblurphoto.app"
 APP_ID = "6751783489"
+PKG = "com.asilarslan.unblurimage"  # Google Play
 # App Store Connect → App Analytics → Campaigns shows this provider token.
 # Campaign tokens (ct) are only attributed when it is set.
 PROVIDER_TOKEN = ""
 LANGS = ["en", "tr", "es", "pt", "de", "ja"]
 TODAY = datetime.date.today().isoformat()
-SUPPORT = "asilarslan93@gmail.com"
+SUPPORT = "/privacy-policy.html"  # contact details live on the hand-written privacy page
 
 esc = html.escape
 
@@ -72,13 +74,27 @@ def store_url(campaign):
     return f"https://apps.apple.com/app/apple-store/id{APP_ID}{q}"
 
 
+def play_url(campaign, lang="en"):
+    ref = urllib.parse.quote(f"utm_source=unblurphoto.app&utm_medium=web&utm_campaign={campaign}", safe="")
+    hl = {"pt": "pt-BR"}.get(lang, lang)
+    return f"https://play.google.com/store/apps/details?id={PKG}&hl={hl}&referrer={ref}"
+
+
+def play_attr(campaign, lang="en"):
+    """Single-button links point to the App Store; site.js swaps in this Google Play URL on Android."""
+    return f' data-play="{esc(play_url(campaign, lang))}"'
+
+
 def home_path(lang):
     return "/" if lang == "en" else f"/{lang}/"
 
 
 def badge(t, campaign, extra=""):
-    return (f'<a class="badge" href="{store_url(campaign)}" rel="noopener"{extra}>'
-            f'<img src="/assets/img/app-store-{t["badge"]}.svg" alt="Download on the App Store" width="162" height="54"></a>')
+    lang = t["badge"][:2]
+    return (f'<span class="badges"><a class="badge" href="{store_url(campaign)}" rel="noopener"{extra}>'
+            f'<img src="/assets/img/app-store-{t["badge"]}.svg" alt="Download on the App Store" width="162" height="54"></a>'
+            f'<a class="badge" href="{play_url(campaign, lang)}" rel="noopener">'
+            f'<img src="/assets/img/play-{lang}.png" alt="Get it on Google Play" height="54" style="height:54px;width:auto"></a></span>')
 
 
 def header(t, lang, anchors_local):
@@ -93,7 +109,7 @@ def header(t, lang, anchors_local):
 <a class="hide-sm" href="{base}#how">{n['how']}</a>
 <a class="hide-sm" href="{base}#faq">{n['faq']}</a>
 <select class="lang" aria-label="Language">{opts}</select>
-<a class="get" href="{store_url('web-nav-' + lang)}" rel="noopener">{n['get']}</a>
+<a class="get" href="{store_url('web-nav-' + lang)}"{play_attr('web-nav-' + lang, lang)} rel="noopener">{n['get']}</a>
 </nav></div></header>"""
 
 
@@ -103,8 +119,9 @@ def footer(t, lang):
     return f"""<footer><div class="wrap cols">
 <div><div class="h">{t['footer_app']}</div><ul>
 <li><a href="{store_url('web-footer-' + lang)}" rel="noopener">App Store</a></li>
+<li><a href="{play_url('web-footer-' + lang, lang)}" rel="noopener">Google Play</a></li>
 <li><a href="/free-unblur-tool/">{esc(HOME['en']['nav']['tool'] if lang == 'en' else t['nav']['tool'])}</a></li>
-<li><a href="mailto:{SUPPORT}">{t['support']}</a></li></ul></div>
+<li><a href="{SUPPORT}">{t['support']}</a></li></ul></div>
 <div><div class="h">{t['footer_guides']}</div><ul>{guides}</ul></div>
 <div><div class="h">Language</div><ul>{langs}</ul></div>
 <div><div class="h">{t['footer_legal']}</div><ul>
@@ -115,7 +132,7 @@ def footer(t, lang):
 
 
 def sticky(t, lang):
-    return (f'<div class="sticky-cta"><a class="btn btn-primary" href="{store_url("web-sticky-" + lang)}" '
+    return (f'<div class="sticky-cta"><a class="btn btn-primary" href="{store_url("web-sticky-" + lang)}"{play_attr("web-sticky-" + lang, lang)} '
             f'rel="noopener">{t["tool"]["btn"]}</a></div>')
 
 
@@ -144,8 +161,8 @@ def tool_html(t, default_mode="focus"):
 <div class="ctl" data-angle-row{'' if default_mode == 'motion' else ' hidden'}><label>{tt['angle']} <span data-angle-val>0°</span></label><input type="range" min="0" max="175" step="5" value="0" data-angle aria-label="{tt['angle']}"></div>
 <div class="status" data-status aria-live="polite"></div><div class="bar"><i></i></div>
 <div class="upsell" data-upsell><strong>{tt['upsell']}</strong><p>{tt['points']}</p>
-<a class="btn btn-primary" href="{store_url('web-tool-' + t['badge'][:2])}" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>{tt['btn']}</a>
-<div class="qr-mini"><img src="/assets/img/qr-app-store.svg" alt="QR code" width="72" height="72" loading="lazy"><span>{esc(t['qr'])}</span></div></div>
+<a class="btn btn-primary" href="{store_url('web-tool-' + t['badge'][:2])}"{play_attr('web-tool-' + t['badge'][:2], t['badge'][:2])} rel="noopener"><svg class="apple"width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>{tt['btn']}</a>
+<div class="qr-mini"><img src="/assets/img/qr-app.svg" alt="QR code" width="72" height="72" loading="lazy"><span>{esc(t['qr'])}</span></div></div>
 <div class="actions"><button type="button" class="btn btn-ghost" data-new>{tt['again']}</button></div>
 <p class="note">{tt['note']}</p>
 </div></div></div>"""
@@ -224,10 +241,10 @@ def app_ld(app, lang):
         "@context": "https://schema.org",
         "@type": "MobileApplication",
         "name": "Unblur Image: AI Remove Blur",
-        "operatingSystem": f"iOS {app['min_os']} or later",
+        "operatingSystem": f"iOS {app['min_os']} or later, Android",
         "applicationCategory": "MultimediaApplication",
         "url": SITE + home_path(lang),
-        "downloadUrl": f"https://apps.apple.com/app/id{APP_ID}",
+        "downloadUrl": [f"https://apps.apple.com/app/id{APP_ID}", f"https://play.google.com/store/apps/details?id={PKG}"],
         "image": f"{SITE}/assets/img/icon-512.png",
         "screenshot": [f"{SITE}/assets/img/screen-{i}.webp" for i in (1, 2, 3)],
         "softwareVersion": app["version"],
@@ -261,7 +278,7 @@ def build_home(lang, app):
 <p class="sub">{esc(t['sub'])}</p>
 <div class="ctas">{badge(t, 'web-hero-' + lang)}</div>
 <p class="compat">{esc(t['compat'])}</p>
-<div class="qr"><img src="/assets/img/qr-app-store.svg" alt="QR code" width="84" height="84"><span>{esc(t['qr'])}</span></div>
+<div class="qr"><img src="/assets/img/qr-app.svg" alt="QR code" width="84" height="84"><span>{esc(t['qr'])}</span></div>
 </div>
 <div class="media">{slider_html(t)}<p class="caption">{esc(t['demo_caption'])}</p></div>
 </div></section>
@@ -307,7 +324,7 @@ def build_article(g, app, *, is_tool=False):
         cards = "".join(f'<a class="card" href="/{s}/"><h3>{esc(by[s]["h1"])}</h3><p>{esc(by[s]["desc"])}</p></a>'
                         for s in g["related"])
         related = f'<section class="alt"><div class="wrap"><h2>Related guides</h2><div class="grid2" style="margin-top:20px">{cards}</div></div></section>'
-    inline = (f'<div class="inline-cta"><p>Need a sharper, full-resolution result? Unblur Image for iPhone '
+    inline = (f'<div class="inline-cta"><p>Need a sharper, full-resolution result? Unblur Image for iPhone and Android '
               f'rebuilds lost detail with AI. Rated {app["rating"]:.1f}★ on the App Store.</p>'
               f'{badge(t, "web-" + g["slug"])}</div>')
     body = f"""{header(t, 'en', False)}
@@ -351,6 +368,18 @@ def build_article(g, app, *, is_tool=False):
                                           og_type="website" if is_tool else "article"))
 
 
+def build_get():
+    """QR target: App Store on iPhone/iPad, Google Play on Android, both links elsewhere."""
+    ios, play = store_url("web-qr"), play_url("web-qr")
+    write("get/index.html", f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Unblur Image</title><meta name="robots" content="noindex">
+<script>var u=navigator.userAgent;if(/android/i.test(u))location.replace({json.dumps(play)});else if(/iPhone|iPad|iPod|Macintosh/i.test(u))location.replace({json.dumps(ios)});</script>
+</head><body style="font-family:-apple-system,sans-serif;text-align:center;padding:40px">
+<p><a href="{esc(ios)}">Unblur Image on the App Store</a></p><p><a href="{esc(play)}">Unblur Image on Google Play</a></p></body></html>
+""")
+
+
 def build_404():
     t = HOME["en"]
     body = f"""{header(t, 'en', False)}
@@ -382,11 +411,12 @@ def build_meta():
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("manifest.json", json.dumps({
         "name": "Unblur Image", "short_name": "Unblur Image",
-        "description": "Fix blurry photos free in your browser, or with AI on iPhone.",
+        "description": "Fix blurry photos free in your browser, or with AI on iPhone and Android.",
         "start_url": "/", "display": "browser", "background_color": "#ffffff", "theme_color": "#ffffff",
         "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
-        "related_applications": [{"platform": "itunes", "url": f"https://apps.apple.com/app/id{APP_ID}"}],
+        "related_applications": [{"platform": "itunes", "url": f"https://apps.apple.com/app/id{APP_ID}"},
+                                 {"platform": "play", "url": f"https://play.google.com/store/apps/details?id={PKG}", "id": PKG}],
     }, indent=2) + "\n")
 
 
@@ -398,6 +428,7 @@ def main():
     build_article(tool, app, is_tool=True)
     for g in GUIDES:
         build_article(g, app)
+    build_get()
     build_404()
     build_meta()
     print(f"Built {len(LANGS)} home pages, {len(GUIDES) + 1} English pages · rating {app['rating']} ({app['count']})")

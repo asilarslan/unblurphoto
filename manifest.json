@@ -1,7 +1,7 @@
 {
   "name": "Unblur Image",
   "short_name": "Unblur Image",
-  "description": "Fix blurry photos free in your browser, or with AI on iPhone.",
+  "description": "Fix blurry photos free in your browser, or with AI on iPhone and Android.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#ffffff",
@@ -22,6 +22,11 @@
     {
       "platform": "itunes",
       "url": "https://apps.apple.com/app/id6751783489"
+    },
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.asilarslan.unblurimage",
+      "id": "com.asilarslan.unblurimage"
     }
   ]
 }
