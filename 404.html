@@ -191,6 +191,9 @@ footer .h { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 .badges { display: inline-flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .inline-cta .badge img { height: 46px !important; }
+.badges { flex-wrap: nowrap; }
+.badges .badge img { height: clamp(40px, 11vw, 54px) !important; width: auto !important; }
+.inline-cta .badges .badge img { height: clamp(38px, 10vw, 46px) !important; }
 </style>
 
 </head>

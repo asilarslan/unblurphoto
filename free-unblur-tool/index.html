@@ -191,6 +191,9 @@ footer .h { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 .badges { display: inline-flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .inline-cta .badge img { height: 46px !important; }
+.badges { flex-wrap: nowrap; }
+.badges .badge img { height: clamp(40px, 11vw, 54px) !important; width: auto !important; }
+.inline-cta .badges .badge img { height: clamp(38px, 10vw, 46px) !important; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://unblurphoto.app/"}, {"@type": "ListItem", "position": 2, "name": "Free online unblur tool", "item": "https://unblurphoto.app/free-unblur-tool/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Unblur Image – Free Online Unblur Tool", "url": "https://unblurphoto.app/free-unblur-tool/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
