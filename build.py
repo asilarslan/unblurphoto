@@ -28,7 +28,10 @@ PKG = "com.asilarslan.unblurimage"  # Google Play
 PROVIDER_TOKEN = ""
 LANGS = ["en", "tr", "es", "pt", "de", "ja"]
 TODAY = datetime.date.today().isoformat()
-SUPPORT = "/privacy-policy.html"  # contact details live on the hand-written privacy page
+# Support link: a mailto to the address in the SITE_SUPPORT_EMAIL environment variable (set it in ~/.zshrc).
+# Without it, the link falls back to the privacy page, which lists the contact address.
+SUPPORT = (f"mailto:{os.environ['SITE_SUPPORT_EMAIL']}" if os.environ.get("SITE_SUPPORT_EMAIL")
+           else "/privacy-policy.html")
 
 esc = html.escape
 
